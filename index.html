@@ -258,7 +258,11 @@
     <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  </head>
+  <style id="fps60-opt">
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.fps60-paused,.fps60-paused *{animation-play-state:paused!important}
+img{content-visibility:auto}
+</style></head>
   <body>
     <div id="flash-root"></div>
     <div id="app">
@@ -271,7 +275,7 @@
     <script>
       "use strict";
       /* ============================================================
-         IMMORTAL KULTIVATOR — versi berkas tunggal.
+         IMMORTAL KULTIVATOR, versi berkas tunggal.
          Seluruh progres tersimpan di localStorage peramban ini.
          ============================================================ */
 
@@ -612,7 +616,7 @@
             S.bosses[def.id] = { hp: def.maxHp, myDamage: 0, defeatedAt: null, counters: 0 };
           }
         });
-        /* ekspedisi selesai saat offline — tetap perlu klaim manual */
+        /* ekspedisi selesai saat offline, tetap perlu klaim manual */
         if (S.expeditions) {
           Object.keys(S.expeditions).forEach(function (sp) {
             var ex = S.expeditions[sp];
@@ -655,7 +659,7 @@
         var name = (preName !== undefined && preName !== null) ? preName : (input ? input.value.trim() : "");
         var cpath = (prePath !== undefined && prePath !== null) ? prePath : ui.createPath;
         if (name.length < 2) { showToast("Nama Dao minimal 2 huruf. Beri nama yang layak untuk legenda."); return; }
-        if (S && S.player) { finish("Karakter sudah ada — perjalananmu berlanjut."); return; }
+        if (S && S.player) { finish("Karakter sudah ada, perjalananmu berlanjut."); return; }
         var now = Date.now();
         S = {
           player: {
@@ -685,33 +689,33 @@
             function randomEvent(isAuto) {
         var p = S.player, roll = Math.random(), note = "";
         if (roll < 0.04) {
-          /* Pencerahan Mendadak — bonus XP besar */
+          /* Pencerahan Mendadak, bonus XP besar */
           var bonus = Math.round(randInt(15, 30) * xpMult());
           p.xp += bonus;
-          note = "🌟 PENCERAHAN MENDADAK! Wawasan dao menyambar — +" + bonus + " XP bonus.";
+          note = "🌟 PENCERAHAN MENDADAK! Wawasan dao menyambar, +" + bonus + " XP bonus.";
         } else if (roll < 0.08) {
           /* Herbal liar di sekitar tempat meditasi */
           var herbs = randInt(1, 3);
           p.herbs = (p.herbs || 0) + herbs;
-          note = "🌿 Kau menemukan herbal liar di sela bebatuan — +" + herbs + " Herbal.";
+          note = "🌿 Kau menemukan herbal liar di sela bebatuan, +" + herbs + " Herbal.";
         } else if (roll < 0.11 && !isAuto) {
-          /* Iblis hati — risiko & hadiah (hanya meditasi manual) */
+          /* Iblis hati, risiko & hadiah (hanya meditasi manual) */
           var hpMax = hpMaxFor(p), dmg = Math.round(hpMax * 0.15);
           p.hp = Math.max(1, p.hp - dmg);
           var xpBonus = Math.round(randInt(10, 20) * xpMult());
           p.xp += xpBonus;
-          note = "😈 IBLIS HATI menyerang! Kau menaklukkannya dengan tekad baja — -" + dmg + " darah, +" + xpBonus + " XP.";
+          note = "😈 IBLIS HATI menyerang! Kau menaklukkannya dengan tekad baja, -" + dmg + " darah, +" + xpBonus + " XP.";
         } else if (roll < 0.135 && !isAuto) {
           /* Qi menyimpang (hanya meditasi manual) */
           var qiLoss = Math.round(qiMaxFor(p.realmIndex, p.path) * 0.2);
           p.qi = Math.max(0, p.qi - qiLoss);
           p.qiUpdatedAt = Date.now();
-          note = "🌀 Qi menyimpang sesaat — -" + qiLoss + " Qi. Tenangkan napasmu.";
+          note = "🌀 Qi menyimpang sesaat, -" + qiLoss + " Qi. Tenangkan napasmu.";
         } else if (roll < 0.15) {
-          /* Bintang jatuh — batu roh langka */
+          /* Bintang jatuh, batu roh langka */
           var stones = randInt(5, 15);
           p.stones = (p.stones || 0) + stones;
-          note = "☄️ Bintang jatuh melintas! Serpihannya adalah Batu Roh — +" + stones + " Batu Roh.";
+          note = "☄️ Bintang jatuh melintas! Serpihannya adalah Batu Roh, +" + stones + " Batu Roh.";
         }
         if (note) { addLog("🎲 " + note); S.lastEvent = note; S.stats.events = (S.stats.events || 0) + 1; }
         return note;
@@ -751,7 +755,7 @@
         if (p.xp < needed) { finish("XP belum cukup untuk terobosan (" + p.xp + "/" + needed + "). Bermeditasilah lagi."); return; }
         var isRealmJump = p.stage >= realm.stages;
         var isFinal = isRealmJump && p.realmIndex >= REALMS.length - 1;
-        if (isFinal) { finish("Kau telah berdiri di puncak jalan keabadian. Tidak ada langit lagi di atasmu — untuk sekarang."); return; }
+        if (isFinal) { finish("Kau telah berdiri di puncak jalan keabadian. Tidak ada langit lagi di atasmu, untuk sekarang."); return; }
         var chance = isRealmJump ? 0.55 : 0.85;
         if (p.path === "jimat") chance += 0.15;
         chance += p.breakthroughBonus / 100;
@@ -781,7 +785,7 @@
           p.breakthroughBonus = 0;
           addLog("⚡ Tribulasi menggagalkan terobosan " + p.name + ". Petir menyambar, fondasi dao-nya goyah.");
           try { sfx("fail"); } catch (e) {}
-          finish("Petir tribulasi menyambarmu tanpa ampun — terobosan GAGAL. Kau kehilangan " + xpLoss + " XP" + (bonusUsed > 0 ? " dan Pil Terobosanmu hangus" : "") + ". Kumpulkan tekadmu dan coba lagi.");
+          finish("Petir tribulasi menyambarmu tanpa ampun, terobosan GAGAL. Kau kehilangan " + xpLoss + " XP" + (bonusUsed > 0 ? " dan Pil Terobosanmu hangus" : "") + ". Kumpulkan tekadmu dan coba lagi.");
         }
       }
 
@@ -867,7 +871,7 @@
           if (Math.random() < 0.12) {
             var mf = dropManualFragment();
             if (mf) {
-              dropNote += " 📜 Fragmen kitab: " + mf.name + "!" + (mf.setDone ? " SET LENGKAP — bonus aktif!" : "");
+              dropNote += " 📜 Fragmen kitab: " + mf.name + "!" + (mf.setDone ? " SET LENGKAP, bonus aktif!" : "");
               try { sfx("ach"); } catch (e) {}
             }
           }
@@ -875,7 +879,7 @@
           if (def.id === "naga-tribulasi" && !S.victory) {
             S.victory = true;
             S.victorySeen = false;
-            victoryNote = " MELAMPAUI LANGIT! Sembilan petir tunduk padamu — kau kini resmi menyandang gelar ABADI!";
+            victoryNote = " MELAMPAUI LANGIT! Sembilan petir tunduk padamu, kau kini resmi menyandang gelar ABADI!";
             addLog("Naga Tribulasi Surgawi TUMBANG. " + p.name + " MELAMPAUI LANGIT!");
           }
           addLog("🏆 " + def.name + " TUMBANG! Damage-mu " + fmt(newMy) + " dari total " + fmt(def.maxHp) + ".");
@@ -961,12 +965,12 @@
         var owned = S.beasts.some(function (r) { return r.species === chosen.species; });
         if (owned) {
           p.cores += 2;
-          finish("Formasi pemanggilan memunculkan " + chosen.name + " — tapi ia sudah mengikutimu. Rohnya berubah menjadi +2 Inti Binatang Roh.");
+          finish("Formasi pemanggilan memunculkan " + chosen.name + ", tapi ia sudah mengikutimu. Rohnya berubah menjadi +2 Inti Binatang Roh.");
           return;
         }
         S.beasts.push({ species: chosen.species, stars: 1, active: false });
         addLog("✨ " + p.name + " memanggil " + chosen.name + " dari formasi roh kuno.");
-        finish("Cahaya formasi meledak — " + chosen.name + " (" + chosen.epithet + ") kini mengikutimu! Aktifkan di halaman Binatang Roh.");
+        finish("Cahaya formasi meledak, " + chosen.name + " (" + chosen.epithet + ") kini mengikutimu! Aktifkan di halaman Binatang Roh.");
       }
 
       function actSetActiveBeast(species) {
@@ -984,7 +988,7 @@
         S.beasts.forEach(function (r) { if (r.species === species) row = r; });
         BEASTS.forEach(function (b) { if (b.species === species) def = b; });
         if (!row) { finish("Binatang roh itu belum mengikutimu."); return; }
-        if (row.stars >= 7) { finish("Binatang roh ini sudah mencapai bintang 7 — wujud tertingginya."); return; }
+        if (row.stars >= 7) { finish("Binatang roh ini sudah mencapai bintang 7, wujud tertingginya."); return; }
         var cost = evolveCost(row.stars);
         if (p.cores < cost) { finish("Inti Binatang Roh kurang (butuh " + cost + ", punya " + p.cores + "). Kalahkan bos realm untuk mendapatkannya."); return; }
         p.cores -= cost;
@@ -1156,7 +1160,7 @@
 
       function welcomeHtml() {
         return '<div class="create-hero">' +
-          '<img src="' + IMG.hero + '" alt="Pegunungan abadi dan istana sekte melayang di atas awan" />' +
+          '<img decoding="async" loading="lazy" src="' + IMG.hero + '" alt="Pegunungan abadi dan istana sekte melayang di atas awan" />' +
           '<div class="shade"></div>' +
           '<div class="cap"><h1>IMMORTAL<br />KULTIVATOR</h1>' +
           '<p class="dim" style="margin:6px 0 0;">Jalan keabadian dimulai dari satu langkah.</p></div></div>' +
@@ -1179,10 +1183,10 @@
             '<span class="dim" style="display:block;margin-top:2px;font-size:0.9rem;">' + esc(pd.desc) + "</span></button>";
         }).join("");
         var modeBadge = ui.authMode === "google"
-          ? '<p class="small" style="text-align:center;margin:1.25rem 0 0;">🔵 Terhubung ke Google — progres tersimpan di akunmu.</p>'
-          : '<p class="dim small" style="text-align:center;margin:1.25rem 0 0;">👤 Mode tamu — progres hanya tersimpan di peramban ini.</p>';
+          ? '<p class="small" style="text-align:center;margin:1.25rem 0 0;">🔵 Terhubung ke Google, progres tersimpan di akunmu.</p>'
+          : '<p class="dim small" style="text-align:center;margin:1.25rem 0 0;">👤 Mode tamu, progres hanya tersimpan di peramban ini.</p>';
         return '<div class="create-hero">' +
-          '<img src="' + IMG.hero + '" alt="Pegunungan abadi dan istana sekte melayang di atas awan" />' +
+          '<img decoding="async" loading="lazy" src="' + IMG.hero + '" alt="Pegunungan abadi dan istana sekte melayang di atas awan" />' +
           '<div class="shade"></div>' +
           '<div class="cap"><h1>IMMORTAL<br />KULTIVATOR</h1>' +
           '<p class="dim" style="margin:6px 0 0;">Jalan keabadian dimulai dari satu langkah.</p></div></div>' +
@@ -1229,14 +1233,14 @@
         var estCounter = Math.min(Math.max(10, Math.round(hpMaxFor(p) * 0.3)), Math.max(1, Math.round(maxHp * 0.004) - playerDef()));
         return '<section class="card card-pad">' +
           '<h3 style="margin:0;font-weight:600;">🗼 Menara Tanpa Akhir</h3>' +
-          '<p class="dim small" style="margin:0.25rem 0 0;">Ujian solo — rekan kultivator tidak bisa membantumu di sini. Lantai ' + f + ' · Rekor: lantai ' + tw.best + '.</p></section>' +
+          '<p class="dim small" style="margin:0.25rem 0 0;">Ujian solo, rekan kultivator tidak bisa membantumu di sini. Lantai ' + f + ' · Rekor: lantai ' + tw.best + '.</p></section>' +
           '<section class="card card-pad" style="margin-top:1rem;">' +
           '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;"><h4 style="margin:0;">Penjaga Lantai ' + f + '</h4>' +
           '<span class="dim small">' + fmt(hp) + ' / ' + fmt(maxHp) + ' HP</span></div>' +
           '<div style="margin-top:0.5rem;">' + bar(hp, maxHp, "#e05252") + '</div>' +
           '<p class="dim xs" style="margin:0.5rem 0 0;">Hadiah: +' + fmt(rw.stones) + ' Batu Roh' + (rw.cores ? ', +' + rw.cores + ' Inti' : '') + ' · Biaya: 1 Qi · Serangan balik: ~' + fmt(estCounter) + ' darah</p>' +
           '<button type="button" class="btn" style="margin-top:0.75rem;width:100%;" data-act="tower-attack"' + (can ? '' : ' disabled') + '>\u2694\uFE0F Serang (1 Qi)</button>' +
-          (p.hp <= 0 ? '<p class="small" style="color:#ff6b6b;margin:0.5rem 0 0;">Darahmu habis — pulihkan dulu sebelum menantang menara.</p>' : '') +
+          (p.hp <= 0 ? '<p class="small" style="color:#ff6b6b;margin:0.5rem 0 0;">Darahmu habis, pulihkan dulu sebelum menantang menara.</p>' : '') +
           '</section>';
       }
       function actTowerAttack() {
@@ -1330,7 +1334,7 @@
         return '<header class="hud"><div class="wrap">' +
           '<div class="hud-row"><div style="min-width:0;flex:1;">' +
           '<p class="hud-name">' + esc(p.name) + "</p>" +
-          '<p class="hud-sub">' + esc(realm.name) + " · Tahap " + p.stage + " — " + esc(pathOf(p.path).name) + "</p></div>" +
+          '<p class="hud-sub">' + esc(realm.name) + " · Tahap " + p.stage + ", " + esc(pathOf(p.path).name) + "</p></div>" +
           '<div class="hud-stats"><p style="margin:0;"><span class="accent">Qi</span> <strong>' + fmt(p.qi) + "/" + fmt(qiMax) + '</strong> <span class="dim xs" id="qi-countdown">' + qiCountdownText() + "</span></p>" +
           '<p style="margin:0;">❤ <strong>' + fmt(p.hp) + "/" + fmt(hpMax) + '</strong> <span class="dim xs">Darah</span></p>' +
           '<p style="margin:0;"><span class="gold">◆</span> <strong>' + fmt(p.stones) + "</strong> Batu Roh</p></div></div>" +
@@ -1396,7 +1400,7 @@
       function victoryBannerHtml() {
         if (!S.victory) return "";
         var rbBtn = !ui.confirmRebirth
-          ? '<button type="button" class="btn btn-gold" style="margin-top:0.75rem;" data-act="rebirth-ask">🔄 Reinkarnasi — siklus ke-' + ((S.rebirths || 0) + 1) + ' (+' + (((S.rebirths || 0) + 1) * 10) + '% XP permanen)</button>'
+          ? '<button type="button" class="btn btn-gold" style="margin-top:0.75rem;" data-act="rebirth-ask">🔄 Reinkarnasi, siklus ke-' + ((S.rebirths || 0) + 1) + ' (+' + (((S.rebirths || 0) + 1) * 10) + '% XP permanen)</button>'
           : '<p class="small" style="margin-top:0.75rem;margin-bottom:0;">Lahir kembali dari awal? Equipment, tempa & pencapaian ikut bersamamu. ' +
             '<button type="button" data-act="rebirth-yes" style="background:none;border:0;color:var(--danger);font-weight:700;text-decoration:underline;text-underline-offset:3px;">Ya, reinkarnasi</button> ' +
             '<button type="button" data-act="rebirth-no" style="background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:3px;">Batal</button></p>';
@@ -1429,7 +1433,7 @@
       }
       function autoMeditateHtml() {
         var pl = S.player;
-        if (pl.realmIndex < 1) return '<p class="dim xs" style="margin-top:0.75rem;">🔒 Auto meditasi terbuka setelah mencapai ranah Pondasi Kokoh — XP ranah berikutnya makin besar, kau butuh ini.</p>';
+        if (pl.realmIndex < 1) return '<p class="dim xs" style="margin-top:0.75rem;">🔒 Auto meditasi terbuka setelah mencapai ranah Pondasi Kokoh, XP ranah berikutnya makin besar, kau butuh ini.</p>';
         return '<button type="button" class="btn ' + (S.autoMeditate ? "" : "btn-ghost") + '" style="margin-top:0.5rem;" data-act="automeditate">' +
           (S.autoMeditate ? "⏸️ Matikan Auto Meditasi" : "▶️ Auto Meditasi (tiap detik)") + "</button>";
       }
@@ -1822,7 +1826,7 @@
         { id: "angin", icon: "🍀", name: "Angin Baik", desc: "+15% damage serangan hari ini", w: 25 },
         { id: "harta", icon: "💰", name: "Harta Karun", desc: "+50% Batu Roh dari bos hari ini", w: 20 },
         { id: "hati", icon: "🧘", name: "Hati Tenang", desc: "Qi pulih 2× lebih cepat hari ini", w: 20 },
-        { id: "biasa", icon: "🍃", name: "Hari Biasa", desc: "+5% XP hari ini — tetap bersyukur", w: 15 }
+        { id: "biasa", icon: "🍃", name: "Hari Biasa", desc: "+5% XP hari ini, tetap bersyukur", w: 15 }
       ];
       function todayStr() {
         var d = new Date();
@@ -1839,7 +1843,7 @@
         var r = Math.random() * tot, pick = FORTUNES[0];
         for (var i = 0; i < FORTUNES.length; i++) { r -= FORTUNES[i].w; if (r <= 0) { pick = FORTUNES[i]; break; } }
         S.fortune = { date: todayStr(), id: pick.id };
-        addLog("🔮 Ramalan hari ini: " + pick.icon + " " + pick.name + " — " + pick.desc + ".");
+        addLog("🔮 Ramalan hari ini: " + pick.icon + " " + pick.name + ", " + pick.desc + ".");
         try { sfx("ach"); } catch (e) {}
         finish("🔮 " + pick.icon + " " + pick.name + "! " + pick.desc + ".");
       }
@@ -2009,7 +2013,7 @@
         if (xpReady) {
           tribBtn = '<button type="button" class="btn btn-trib" style="margin-top:0.5rem;" data-act="breakthrough">⚡ ' +
             (isRealmJump
-              ? "Hadapi Tribulasi Petir — naik ke " + (nextRealm ? esc(nextRealm.name) : "puncak")
+              ? "Hadapi Tribulasi Petir, naik ke " + (nextRealm ? esc(nextRealm.name) : "puncak")
               : "Terobosan ke Tahap " + (p.stage + 1)) + "</button>";
           var chPct = Math.round((isRealmJump ? 0.55 : 0.85) * 100 + (p.path === "jimat" ? 15 : 0) + (p.breakthroughBonus || 0));
           tribBtn += '<p class="dim xs" style="text-align:center;margin-top:0.5rem;">Peluang sukses ' + chPct + "%" +
@@ -2048,7 +2052,7 @@
             '<button type="button" data-act="reset-no" style="background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:3px;">Batal</button></span>';
 
         return eventBanner + fortuneHtml() + '<div class="rise-in">' + victoryBannerHtml() + dailyLoginHtml() + welcomeBackHtml() +
-          '<section class="banner"><img src="' + IMG.hero + '" alt="Puncak sekte di atas lautan awan" style="height:13rem;" />' +
+          '<section class="banner"><img decoding="async" loading="lazy" src="' + IMG.hero + '" alt="Puncak sekte di atas lautan awan" style="height:13rem;" />' +
           '<div class="shade"></div><div class="cap"><p class="kick">' + esc(realm.title) + "</p>" +
           '<h2 class="font-display" style="font-size:2rem;font-weight:900;line-height:1.1;margin:2px 0;">' + esc(realm.name) + "</h2>" +
           '<p style="margin:0;font-size:0.9rem;color:rgba(255,255,255,0.85);">Tahap ' + p.stage + " dari " + realm.stages + " · Kekuatan serangan " + fmt(attackPower()) + "</p></div></section>" +
@@ -2070,7 +2074,7 @@
           tribBtn + buffs + "</section>" +
 
           '<section class="card card-pad" aria-label="Tas penyimpanan" style="margin-top:1rem;">' +
-          '<h3 style="font-weight:600;">Tas Penyimpanan — Pil</h3>' +
+          '<h3 style="font-weight:600;">Tas Penyimpanan, Pil</h3>' +
           '<div class="stack-sm" style="margin-top:0.5rem;">' + pillRows + "</div></section>" +
 
           '<section class="card card-pad" aria-label="Jalan ranah" style="margin-top:1rem;">' +
@@ -2099,7 +2103,7 @@
             (ui.lastDmg && ui.lastDmg.boss === boss.id && Date.now() - ui.lastDmg.t < 1500
               ? '<span class="dmg-float' + (ui.lastDmg.crit ? ' crit' : '') + '">-' + fmt(ui.lastDmg.val) + (ui.lastDmg.crit ? " 💥" : "") + "</span>" : "") +
             '<div class="banner" style="border:0;border-radius:0;">' +
-            '<img src="' + IMG[boss.img] + '" alt="Wujud ' + esc(boss.name) + '" loading="lazy" style="height:11rem;" class="' + (locked || defeated ? "gray" : "") + '" />' +
+            '<img decoding="async" src="' + IMG[boss.img] + '" alt="Wujud ' + esc(boss.name) + '" loading="lazy" style="height:11rem;" class="' + (locked || defeated ? "gray" : "") + '" />' +
             '<div class="shade"></div><div class="cap"><p class="kick">' + esc(boss.realmGate) + "</p>" +
             '<h3 class="font-display" style="font-size:1.25rem;font-weight:700;line-height:1.15;">' + esc(boss.name) + "</h3></div>" +
             (locked ? '<span class="chip">🔒 Ranah ' + esc(realmOf(boss.minRealm).name) + "+</span>" : "") +
@@ -2108,8 +2112,8 @@
             '<div class="card-pad"><p class="dim small" style="margin:0;">' + esc(boss.lore) + "</p>" +
             '<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:0.75rem;font-size:0.9rem;"><span>HP Bos</span><strong>' + fmt(st.hp) + " / " + fmt(boss.maxHp) + "</strong></div>" +
             '<div style="margin-top:0.25rem;">' + bar(st.hp, boss.maxHp, "var(--hp)") + "</div>" +
-            ((!locked && !defeated && st.hp < boss.maxHp * 0.3) ? '<p class="small" style="color:#ff6b6b;margin:0.4rem 0 0;">🔥 Bos MENGAMUK — serangan balik +50%!</p>' : "") +
-            ((!locked && !defeated && ((st.counters || 0) % 5 === 4)) ? '<p class="small" style="color:#ffb84d;margin:0.4rem 0 0;">⚠️ Bos mengumpulkan qi — serangan balik berikutnya BERAT (2x lipat)!</p>' : "") +
+            ((!locked && !defeated && st.hp < boss.maxHp * 0.3) ? '<p class="small" style="color:#ff6b6b;margin:0.4rem 0 0;">🔥 Bos MENGAMUK, serangan balik +50%!</p>' : "") +
+            ((!locked && !defeated && ((st.counters || 0) % 5 === 4)) ? '<p class="small" style="color:#ffb84d;margin:0.4rem 0 0;">⚠️ Bos mengumpulkan qi, serangan balik berikutnya BERAT (2x lipat)!</p>' : "") +
             '<p class="dim xs" style="margin-top:0.5rem;">Damage-mu sejauh ini: <strong style="color:var(--text);">' + fmt(st.myDamage) + "</strong> (" + pct + "% kontribusi) · Hadiah penuh: " + fmt(boss.rewardStones) + " Batu Roh + " + boss.rewardCores + " Inti</p>" +
             '<div class="grid2" style="margin-top:0.75rem;">' +
             '<button type="button" class="btn" data-act="attack" data-id="' + boss.id + '" data-kind="biasa" aria-label="Serangan biasa ke ' + esc(boss.name) + ', biaya 1 Qi"' +
@@ -2132,13 +2136,13 @@
           var owned = null;
           S.beasts.forEach(function (b) { if (b.species === def.species) owned = b; });
           if (!owned) {
-            return '<article class="card beast-card locked"><img src="' + IMG[def.img] + '" alt="" loading="lazy" class="gray" />' +
-              '<div class="card-pad"><h3 class="font-display" style="font-weight:700;">??? — ' + esc(def.name) + "</h3>" +
+            return '<article class="card beast-card locked"><img decoding="async" src="' + IMG[def.img] + '" alt="" loading="lazy" class="gray" />' +
+              '<div class="card-pad"><h3 class="font-display" style="font-weight:700;">???, ' + esc(def.name) + "</h3>" +
               '<p class="dim xs" style="margin-top:0.25rem;">Belum diperoleh. Panggil lewat formasi roh atau temukan telurnya di sarang bos. Bonus dasar +' + def.baseBonusPct + "% damage.</p></div></article>";
           }
           var cost = evolveCost(owned.stars);
           return '<article class="card beast-card' + (owned.active ? " active" : "") + '">' +
-            '<div style="position:relative;"><img src="' + IMG[def.img] + '" alt="Wujud ' + esc(def.name) + '" loading="lazy" />' +
+            '<div style="position:relative;"><img decoding="async" src="' + IMG[def.img] + '" alt="Wujud ' + esc(def.name) + '" loading="lazy" />' +
             (owned.active ? '<span class="chip chip-active">AKTIF</span>' : "") + "</div>" +
             '<div class="card-pad"><h3 class="font-display" style="font-weight:700;line-height:1.2;">' + esc(evolveStageName(def.species, owned.stars)) + "</h3>" +
             '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.25rem;">' + starsHtml(owned.stars) +
@@ -2387,7 +2391,7 @@
           finish("Tempa BERHASIL! " + e.name + " kini +" + (lvl + 1) + " (" + equipStatText(e) + ").");
         } else {
           addLog("⚒️ Tempa " + e.name + " ke +" + (lvl + 1) + " gagal (" + chance + "%).");
-          finish("Tempa GAGAL — peluang " + chance + "%. " + e.name + " tetap +" + lvl + ". Batu roh hangus, coba lagi!");
+          finish("Tempa GAGAL, peluang " + chance + "%. " + e.name + " tetap +" + lvl + ". Batu roh hangus, coba lagi!");
         }
       }
       function setBonusHtml() {
@@ -2467,7 +2471,7 @@
           title: "Prolog: Anak Yatim Gunung Sembilan Kabut",
           text: "Seribu tahun setelah Perang Kehancuran Langit meruntuhkan tangga menuju keabadian, " +
             "di sebuah desa kecil di kaki Gunung Sembilan Kabut, hiduplah seorang anak yatim yang mencari kayu bakar " +
-            "demi sesuap nasi. Pada suatu malam badai, petir menyambar pohon tua di puncak gunung — dan di antara " +
+            "demi sesuap nasi. Pada suatu malam badai, petir menyambar pohon tua di puncak gunung, dan di antara " +
             "akarnya yang hangus, ia menemukan sebuah lempeng giok berukir naga. Saat jemarinya menyentuh giok itu, " +
             "suara kuno bergema di kepalanya: \"Akhirnya... pewaris Kitab Keabadian Sembilan Langit telah tiba.\" " +
             "Sejak malam itu, jalan hidupnya berubah selamanya."
@@ -2475,50 +2479,50 @@
         chapters: [
           { title: "Bab 1: Bibit Abadi",
             text: "Lempeng giok itu ternyata menyimpan teknik kultivasi kuno: Pemurnian Qi. Siang menjadi malam, " +
-              "malam menjadi siang — anak yatim itu duduk bersila di gua kecilnya, menarik napas pertama dari " +
+              "malam menjadi siang, anak yatim itu duduk bersila di gua kecilnya, menarik napas pertama dari " +
               "energi langit dan bumi. Ketika Qi pertamanya berputar di dantian, kabut gunung seolah menunduk hormat. " +
               "Bibit keabadian telah ditanam." },
           { title: "Bab 2: Pondasi Tegak",
             text: "Terobosan pertama bukanlah akhir, melainkan fondasi. Dengan tubuh yang ditempa Qi murni, " +
               "sang kultivator muda meninggalkan desanya. Di jalan setapak menuju Sekte Pedang Awan, ia bersumpah: " +
               "\"Aku tidak akan kembali sebelum namaku terukir di langit.\" Para tetua sekte yang melihat bakatnya " +
-              "hanya menggeleng — mereka belum tahu badai apa yang akan datang." },
+              "hanya menggeleng, mereka belum tahu badai apa yang akan datang." },
           { title: "Bab 3: Darah Pertama",
             text: "Gerbang Realm Rahasia terbuka setiap seratus tahun, dan tahun ini gilirannya tiba. Di dalam " +
               "Rawa Kabut Racun, Ular Rawa Berbisa menanti dengan sisik sekeras besi. Pertarungan itu berlangsung " +
-              "tiga hari tiga malam. Ketika pedangnya akhirnya menembus jantung sang ular, darah pertama menetes — " +
+              "tiga hari tiga malam. Ketika pedangnya akhirnya menembus jantung sang ular, darah pertama menetes, " +
               "bukan darahnya, melainkan darah legenda yang baru lahir." },
           { title: "Bab 4: Hati Emas",
             text: "Setelah menaklukkan gerbang pertama, Qi di tubuhnya memadat menjadi inti sekeras berlian. " +
-              "Inti Emas — tahap yang hanya dicapai satu dari sepuluh ribu kultivator. Di malam pembentukannya, " +
+              "Inti Emas, tahap yang hanya dicapai satu dari sepuluh ribu kultivator. Di malam pembentukannya, " +
               "langit di atas Gunung Sembilan Kabut menyala keemasan. Sekte-sekte besar mulai mengirim utusan: " +
               "ada yang menawarkan tahta tetua, ada pula yang mengasah pedang dalam diam." },
           { title: "Bab 5: Penakluk Ilusi",
             text: "Rubah Ekor Sembilan, siluman berumur tiga ribu tahun, menenun ilusi yang memerangkap sang " +
-              "kultivator dalam mimpi abadi — di dalamnya ia hidup sebagai kaisar, sebagai ayah, sebagai dewa. " +
+              "kultivator dalam mimpi abadi, di dalamnya ia hidup sebagai kaisar, sebagai ayah, sebagai dewa. " +
               "Namun di kedalaman mimpi, suara lempeng giok berbisik: \"Semua ini fana.\" Dengan satu tebasan hati " +
               "yang teguh, ilusi itu pecah seperti kaca. Sang rubah menunduk dan menyerahkan sehelai ekornya sebagai " +
               "tanda takluk." },
           { title: "Bab 6: Kelahiran Jiwa",
-            text: "Inti Emas pecah — dan dari dalamnya lahir sesosok bayi bercahaya: Jiwa Nascent-nya sendiri. " +
+            text: "Inti Emas pecah, dan dari dalamnya lahir sesosok bayi bercahaya: Jiwa Nascent-nya sendiri. " +
               "Kini ia bisa merasakan napas setiap makhluk dalam radius seratus li. Burung-burung berhenti berkicau " +
               "saat ia lewat, bukan karena takut, melainkan karena hormat. Langit mulai memperhatikannya. Dan langit " +
               "tidak suka diperhatikan balik." },
           { title: "Bab 7: Api Nirvana",
             text: "Phoenix Api Abadi telah mati dan lahir kembali selama sembilan era. Untuk menaklukkannya, " +
-              "sang kultivator harus membakar habis seluruh Qi-nya — dan terlahir kembali dari abunya sendiri. " +
+              "sang kultivator harus membakar habis seluruh Qi-nya, dan terlahir kembali dari abunya sendiri. " +
               "Tujuh hari ia terbakar. Pada hari kedelapan, dari tengah api, ia bangkit dengan sayap api di punggungnya. " +
               "Sang phoenix mendarat di bahunya dan memilihnya sebagai tuannya." },
           { title: "Bab 8: Ambang Keabadian",
-            text: "Delapan ranah telah dilalui. Di ambang ranah terakhir, seluruh sekte di benua berkumpul — " +
+            text: "Delapan ranah telah dilalui. Di ambang ranah terakhir, seluruh sekte di benua berkumpul, " +
               "sebagian untuk menyaksikan, sebagian untuk menghentikan. \"Satu langkah lagi,\" bisik lempeng giok " +
               "yang kini retak, \"dan kau akan berdiri di tempat para dewa berdiri.\" Di kejauhan, Singgasana " +
               "Kesengsaraan menunggu, dan di atasnya melingkar sosok terakhir: Naga Tribulasi Surgawi." },
           { title: "Bab 9: Melampaui Langit",
-            text: "Pertarungan terakhir mengguncang sembilan langit. Petir tribulasi — napas sang naga — " +
+            text: "Pertarungan terakhir mengguncang sembilan langit. Petir tribulasi, napas sang naga, " +
               "menghantam tanpa ampun, namun setiap luka justru ditempa menjadi kekuatan. Ketika pedang terakhir " +
               "menembus jantung naga, langit terdiam. Lalu, perlahan, tangga cahaya turun dari kehampaan. " +
-              "Anak yatim dari Gunung Sembilan Kabut melangkah naik — dan sejak hari itu, dunia memanggilnya satu nama: " +
+              "Anak yatim dari Gunung Sembilan Kabut melangkah naik, dan sejak hari itu, dunia memanggilnya satu nama: " +
               "SANG ABADI." }
         ]
       };
@@ -2579,7 +2583,7 @@
             '<span class="gold xs" style="white-space:nowrap;">🏅</span></div></article>';
         }).join("");
         return '<h2 class="title" style="margin-top:1.75rem;">Pencapaian (' + unlocked + '/' + ACHIEVEMENTS.length + ')</h2>' +
-          '<p class="dim small" style="margin-top:0.25rem;">Terbuka otomatis saat syarat terpenuhi — lencana kehormatan abadi.</p>' +
+          '<p class="dim small" style="margin-top:0.25rem;">Terbuka otomatis saat syarat terpenuhi, lencana kehormatan abadi.</p>' +
           '<div class="stack" style="margin-top:0.75rem;">' + cards + '</div>';
       }
       function actStoryClaim(chId) {
@@ -2723,9 +2727,9 @@
           case "admin-code": adminMakeCode(); break;
           case "admin-import": adminImport(); break;
           case "automeditate":
-            if (S.player.realmIndex < 1) { finish("Auto meditasi terkunci — capai ranah Pondasi Kokoh dulu."); break; }
+            if (S.player.realmIndex < 1) { finish("Auto meditasi terkunci, capai ranah Pondasi Kokoh dulu."); break; }
             S.autoMeditate = !S.autoMeditate;
-            finish("Auto meditasi " + (S.autoMeditate ? "AKTIF — bermeditasi otomatis tiap 10 detik." : "dimatikan."));
+            finish("Auto meditasi " + (S.autoMeditate ? "AKTIF, bermeditasi otomatis tiap 10 detik." : "dimatikan."));
             break;
           case "dismiss-wb": ui.welcomeBack = null; ui.dailyLogin = null; render(); break;
           case "rebirth-ask": ui.confirmRebirth = true; render(); break;
@@ -2812,9 +2816,9 @@
       };
       var cloudReady = false, cloudUid = null, cloudLastWrite = 0, cloudStatus = "off";
       function cloudNote() {
-        if (cloudStatus === "on") return "\u2601\uFE0F Cloud save aktif — progres tersinkron ke Firebase (project kultivator).";
-        if (cloudStatus === "err") return "Progres tersimpan otomatis di peramban ini — cloud tidak terjangkau.";
-        return "Progres tersimpan otomatis di peramban ini — menghubungkan cloud...";
+        if (cloudStatus === "on") return "\u2601\uFE0F Cloud save aktif, progres tersinkron ke Firebase (project kultivator).";
+        if (cloudStatus === "err") return "Progres tersimpan otomatis di peramban ini, cloud tidak terjangkau.";
+        return "Progres tersimpan otomatis di peramban ini, menghubungkan cloud...";
       }
       function googleUser() {
         try {
@@ -2910,13 +2914,13 @@
         if (!isAdmin()) return;
         var ta = document.getElementById("admin-io");
         if (ta) { try { ta.value = localStorage.getItem(SAVE_KEY) || ""; } catch (e) {} }
-        showToast("Save disalin ke kolom di bawah — blok & salin manual.");
+        showToast("Save disalin ke kolom di bawah, blok & salin manual.");
       }
       function adminImport() {
         if (!isAdmin()) return;
         var ta = document.getElementById("admin-io");
         var raw = ta ? ta.value.trim() : "";
-        if (!raw) { showToast("Kolom kosong — tempel JSON save dulu."); return; }
+        if (!raw) { showToast("Kolom kosong, tempel JSON save dulu."); return; }
         try {
           var data = JSON.parse(raw);
           if (!data || !data.player || !data.player.name) throw new Error("bad");
@@ -3070,7 +3074,7 @@
             if (timedOut) return;
             clearTimeout(timer);
             if (doc.exists) {
-              showToast("Akun Google ini sudah punya progres — pakai Load Game.");
+              showToast("Akun Google ini sudah punya progres, pakai Load Game.");
               ui.screen = "welcome"; ui.authMode = null;
               try { sessionStorage.removeItem("__gk_auth_mode"); } catch (e) {}
               try { render(); } catch (e) {}
@@ -3170,5 +3174,13 @@
       }
       render();
     </script>
-  </body>
+  <script id="fps60-opt-js">
+(function(){
+  // Pause CSS animations in off-screen sections so they cost no frames.
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('fps60-paused',!e.isIntersecting);});},{rootMargin:'100px'});
+  document.querySelectorAll('section,footer,header,[class*="anim"],[class*="marquee"],[class*="slider"],[class*="carousel"]').forEach(function(el){io.observe(el);});
+  // Pause everything when tab hidden.
+  document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('fps60-paused',document.hidden);});
+})();
+</script><div class="copyright-footnote" style="position:fixed;left:0;right:0;bottom:6px;z-index:9999;pointer-events:none;text-align:center;padding:14px 16px;font-size:12px;opacity:.55;font-family:inherit">© <span class="copyright-year">2026</span> Immortal Kultivator. All rights reserved.</div><script>document.querySelectorAll(".copyright-year").forEach(function(e){e.textContent=new Date().getFullYear();});</script></body>
 </html>
